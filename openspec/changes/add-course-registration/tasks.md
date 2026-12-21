@@ -42,7 +42,7 @@ References: `specs/course-registration/spec.md` (behavior), `design.md` (D1–D7
 ## 8. Infrastructure Tasks — Chunk 8: Course repository
 
 - [x] 8.1 Implement `CourseRepository.ExistsByNormalizedNameAsync` and `AddAsync` (transaction, returns the id, translates `UNIQUE` violations into `DuplicateCourseException`) and register it. Add integration tests for insert/exists and for the duplicate `normalized_name`. Verify that the tests pass. Commit: `feat(infrastructure): persist courses`
-- [ ] 8.2 Implement `GetHighestCodeSequenceAsync` with the D3 query. Add integration tests: no match gives `null`, only the base gives `1`, base plus `-2` gives `2`, and a different base with a similar prefix is ignored. Verify that the tests pass. Commit: `feat(infrastructure): query highest course code sequence`
+- [x] 8.2 Implement `GetHighestCodeSequenceAsync` with the D3 query. Add integration tests: no match gives `null`, only the base gives `1`, base plus `-2` gives `2`, and a different base with a similar prefix is ignored. Verify that the tests pass. Commit: `feat(infrastructure): query highest course code sequence`
 
 ## 9. Infrastructure Tasks — Chunk 9: Console
 

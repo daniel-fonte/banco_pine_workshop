@@ -15,6 +15,14 @@ public sealed class CourseRepository(IDbConnectionFactory connectionFactory) : I
         SELECT EXISTS (SELECT 1 FROM course WHERE normalized_name = @NormalizedName);
         """;
 
+    // The base code counts as sequence 1; BASE-N counts as N. NULL when the base code is free.
+    private const string HighestCodeSequenceSql = """
+        SELECT MAX(CASE WHEN code = @BaseCode THEN 1
+                        ELSE CAST(SUBSTR(code, LENGTH(@BaseCode) + 2) AS INTEGER) END)
+        FROM course
+        WHERE code = @BaseCode OR code LIKE @BaseCode || '-%';
+        """;
+
     private const string InsertCourseSql = """
         INSERT INTO course (
             code, name, normalized_name, education_level_id, duration_in_periods,
@@ -36,8 +44,16 @@ public sealed class CourseRepository(IDbConnectionFactory connectionFactory) : I
             cancellationToken: cancellationToken));
     }
 
-    public Task<int?> GetHighestCodeSequenceAsync(string baseCode, CancellationToken cancellationToken = default) =>
-        throw new NotImplementedException();
+    public async Task<int?> GetHighestCodeSequenceAsync(
+        string baseCode,
+        CancellationToken cancellationToken = default)
+    {
+        await using var connection = await connectionFactory.CreateOpenConnectionAsync(cancellationToken);
+        return await connection.ExecuteScalarAsync<int?>(new CommandDefinition(
+            HighestCodeSequenceSql,
+            new { BaseCode = baseCode },
+            cancellationToken: cancellationToken));
+    }
 
     public async Task<int> AddAsync(Course course, CancellationToken cancellationToken = default)
     {
