@@ -11,7 +11,7 @@ References: `specs/course-registration/spec.md` (behavior), `design.md` (D1–D7
 ## 2. Domain Tasks — Chunk 2: Exceptions and enums
 
 - [x] 2.1 Create the `DomainException` base and `InvalidCourseNameException`, `InvalidCourseDurationException`, `InvalidEducationLevelException` and `DuplicateCourseException` in `Domain/Exceptions`. Add one unit test file per exception that checks its message and its `DomainException` base type. Verify that the Domain tests pass. Commit: `feat(domain): add course domain exceptions`
-- [ ] 2.2 Create the `EducationLevel` (Fundamental=1, Medio=2, Tecnico=3, Superior=4) and `PeriodType` (Year=1, Semester=2) enums in `Domain/ValueObjects`. Verify that the project builds. Commit: `feat(domain): add education level and period type`
+- [x] 2.2 Create the `EducationLevel` (Fundamental=1, Medio=2, Tecnico=3, Superior=4) and `PeriodType` (Year=1, Semester=2) enums in `Domain/ValueObjects`. Verify that the project builds. Commit: `feat(domain): add education level and period type`
 
 ## 3. Domain Tasks — Chunk 3: CourseName
 
