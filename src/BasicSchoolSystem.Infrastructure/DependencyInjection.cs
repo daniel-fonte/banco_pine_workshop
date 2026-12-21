@@ -1,5 +1,7 @@
 using BasicSchoolSystem.Application.Abstractions;
+using BasicSchoolSystem.Domain.Repositories;
 using BasicSchoolSystem.Infrastructure.Persistence;
+using BasicSchoolSystem.Infrastructure.Persistence.Repositories;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 
@@ -19,6 +21,7 @@ public static class DependencyInjection
 
         services.AddSingleton<IDbConnectionFactory>(new SqliteConnectionFactory(connectionString));
         services.AddSingleton<IDatabaseInitializer, SqlScriptDatabaseInitializer>();
+        services.AddSingleton<ICourseRepository, CourseRepository>();
 
         return services;
     }
