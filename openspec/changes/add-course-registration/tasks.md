@@ -4,7 +4,7 @@ References: `specs/course-registration/spec.md` (behavior), `design.md` (D1–D7
 
 ## 1. Infrastructure Tasks — Chunk 1: Test tooling
 
-- [ ] 1.1 In `Directory.Packages.props`, replace the xUnit package versions with NUnit, NUnit3TestAdapter and Moq. Update the three test `.csproj` files to reference them, and change the global `Using` from `Xunit` to `NUnit.Framework`. Verify that `dotnet build BasicSchoolSystem.slnx` succeeds and `dotnet test BasicSchoolSystem.slnx` runs with zero tests and no errors. Commit: `chore(tests): switch test projects to NUnit and Moq`
+- [x] 1.1 In `Directory.Packages.props`, replace the xUnit package versions with NUnit, NUnit3TestAdapter and Moq. Update the three test `.csproj` files to reference them, and change the global `Using` from `Xunit` to `NUnit.Framework`. Verify that `dotnet build BasicSchoolSystem.slnx` succeeds and `dotnet test BasicSchoolSystem.slnx` runs with zero tests and no errors. Commit: `chore(tests): switch test projects to NUnit and Moq`
 - [ ] 1.2 Install Stryker.NET as a local tool (`dotnet new tool-manifest`, `dotnet tool install dotnet-stryker`). Verify that `dotnet stryker --version` prints a version. Commit: `chore(tools): add Stryker.NET local tool`
 - [ ] 1.3 Update `README.md` and `ARCHITECTURE.md` (sections 1 and 8) to say NUnit + Moq and to document the Stryker command. Verify that the documented `dotnet test` command runs as written. Commit: `docs: align testing stack documentation`
 
