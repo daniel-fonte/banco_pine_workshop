@@ -15,7 +15,7 @@ References: `specs/course-registration/spec.md` (behavior), `design.md` (D1–D7
 
 ## 3. Domain Tasks — Chunk 3: CourseName
 
-- [ ] 3.1 Implement `CourseName.Create`: trim the input, require a value, and allow at most 100 characters. Add `CourseNameCreateTests` with `[Category("CourseName.Create")]`, using `[TestCase]` rows for empty/whitespace, 100 vs 101 characters and trimming. Verify that the tests pass. Commit: `feat(domain): add CourseName value object`
+- [x] 3.1 Implement `CourseName.Create`: trim the input, require a value, and allow at most 100 characters. Add `CourseNameCreateTests` with `[Category("CourseName.Create")]`, using `[TestCase]` rows for empty/whitespace, 100 vs 101 characters and trimming. Verify that the tests pass. Commit: `feat(domain): add CourseName value object`
 - [ ] 3.2 Implement `CourseName.Normalized` (uppercase, accents removed, inner whitespace collapsed). Add `CourseNameNormalizedTests` (`"ENSINO MEDIO"` equals `"Ensino  Médio"`). Verify that the tests pass. Commit: `feat(domain): add CourseName normalization`
 
 ## 4. Domain Tasks — Chunk 4: CourseCode
