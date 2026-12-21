@@ -32,7 +32,7 @@ References: `specs/course-registration/spec.md` (behavior), `design.md` (D1–D7
 
 - [x] 6.1 Create the `CreateCourseInput` and `CreateCourseOutput` DTOs, the `ICreateCourseUseCase` interface and the `IDatabaseInitializer` abstraction. Verify that the project builds. Commit: `feat(application): add create course contracts`
 - [x] 6.2 Implement `CreateCourseUseCase` following the D2 flow, using the injected `TimeProvider`. Add unit tests with `Mock<ICourseRepository>` and a fixed `TimeProvider`: successful registration returns `EM2026`, a duplicate name throws and never calls `AddAsync`, a highest sequence of `null` gives the base code, `1` gives `-2` and `2` gives `-3`, and the year follows the provider (`EM2027`). Verify that the Application tests pass. Commit: `feat(application): implement CreateCourse use case`
-- [ ] 6.3 Register `ICreateCourseUseCase` and `TimeProvider.System` in `AddApplication()`. Add a unit test that resolves `ICreateCourseUseCase` from a `ServiceCollection` with a mocked repository. Verify that the test passes. Commit: `feat(application): register course services`
+- [x] 6.3 Register `ICreateCourseUseCase` and `TimeProvider.System` in `AddApplication()`. Add a unit test that resolves `ICreateCourseUseCase` from a `ServiceCollection` with a mocked repository. Verify that the test passes. Commit: `feat(application): register course services`
 
 ## 7. Infrastructure Tasks — Chunk 7: Schema and initializer
 
