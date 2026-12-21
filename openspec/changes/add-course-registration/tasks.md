@@ -51,7 +51,7 @@ References: `specs/course-registration/spec.md` (behavior), `design.md` (D1–D7
 
 ## 10. Integration check
 
-- [ ] 10.1 Run `dotnet test BasicSchoolSystem.slnx` and `openspec validate add-course-registration --strict`. Verify that both pass. Commit any fixes: `chore: final verification for course registration`
+- [x] 10.1 Run `dotnet test BasicSchoolSystem.slnx` and `openspec validate add-course-registration --strict`. Verify that both pass. Commit any fixes: `chore: final verification for course registration`
 
 ## Workflow follow-up
 
