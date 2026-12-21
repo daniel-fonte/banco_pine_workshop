@@ -1,0 +1,22 @@
+# Build
+bin/
+obj/
+artifacts/
+TestResults/
+
+# IDE
+.vs/
+.vscode/
+.idea/
+*.user
+
+# SQLite
+*.db
+*.db-shm
+*.db-wal
+
+# Local settings
+.claude/settings.local.json
+
+# Stryker.NET mutation testing reports
+StrykerOutput/

@@ -1,0 +1,13 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/BasicSchoolSystem.Application/BasicSchoolSystem.Application.csproj" />
+    <Project Path="src/BasicSchoolSystem.ConsoleApp/BasicSchoolSystem.ConsoleApp.csproj" />
+    <Project Path="src/BasicSchoolSystem.Domain/BasicSchoolSystem.Domain.csproj" />
+    <Project Path="src/BasicSchoolSystem.Infrastructure/BasicSchoolSystem.Infrastructure.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/BasicSchoolSystem.Application.Tests/BasicSchoolSystem.Application.Tests.csproj" />
+    <Project Path="tests/BasicSchoolSystem.Domain.Tests/BasicSchoolSystem.Domain.Tests.csproj" />
+    <Project Path="tests/BasicSchoolSystem.Infrastructure.Tests/BasicSchoolSystem.Infrastructure.Tests.csproj" />
+  </Folder>
+</Solution>
