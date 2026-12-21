@@ -1,0 +1,15 @@
+{
+    "stryker-config":
+    {
+        "reporters": [
+            "progress",
+            "html"
+        ],
+        "concurrency": 2,
+        "project": "BasicBlog.Application/BasicBlog.Application.csproj",
+        "mutate": [
+            "**/Application/**/*.cs"
+        ]
+
+    }
+}
