@@ -1,3 +1,4 @@
+using BasicSchoolSystem.Application.Abstractions;
 using BasicSchoolSystem.Infrastructure.Persistence;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
@@ -17,6 +18,7 @@ public static class DependencyInjection
                 $"Connection string '{ConnectionStringName}' was not found.");
 
         services.AddSingleton<IDbConnectionFactory>(new SqliteConnectionFactory(connectionString));
+        services.AddSingleton<IDatabaseInitializer, SqlScriptDatabaseInitializer>();
 
         return services;
     }

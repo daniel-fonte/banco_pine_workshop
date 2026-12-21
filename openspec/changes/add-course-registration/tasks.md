@@ -37,7 +37,7 @@ References: `specs/course-registration/spec.md` (behavior), `design.md` (D1–D7
 ## 7. Infrastructure Tasks — Chunk 7: Schema and initializer
 
 - [x] 7.1 Add the embedded scripts `001_create_lookup_tables.sql`, `002_seed_lookup_tables.sql` and `003_create_course.sql` (D4), all idempotent. Verify that they are embedded by checking `GetManifestResourceNames()` in a test. Commit: `feat(infrastructure): add course schema scripts`
-- [ ] 7.2 Implement `SqlScriptDatabaseInitializer` (ordered scripts, one transaction) and register it. Add integration tests on a temporary SQLite file: the tables exist, the seeds exist, and running twice causes no error. Verify that the tests pass. Commit: `feat(infrastructure): add database initializer`
+- [x] 7.2 Implement `SqlScriptDatabaseInitializer` (ordered scripts, one transaction) and register it. Add integration tests on a temporary SQLite file: the tables exist, the seeds exist, and running twice causes no error. Verify that the tests pass. Commit: `feat(infrastructure): add database initializer`
 
 ## 8. Infrastructure Tasks — Chunk 8: Course repository
 
