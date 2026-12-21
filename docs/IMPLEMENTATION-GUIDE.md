@@ -16,3 +16,8 @@
 # QUERY PATTERNS
 
 - Implements transaction (commit/roolback) on crucial query
+
+# GIT
+
+- Use Gitflow as main way to manage branches and commits
+- Each feature, refactor, bugfix and hotfix needs a separarete branch with sufix based on work type

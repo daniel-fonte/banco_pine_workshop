@@ -6,23 +6,24 @@ schema: spec-driven
 # Keep general project documentation and discoverable codebase facts out.
 # Example:
 context: |
-  Desenvolvemos uma aplicação para o Gerenciamento de uma escola
-  O sistema é uma aplicação de console em dotnet core
-  Elabore todos os artefatos em inglês
+  We are building a school management application.
+  The system is a .NET Core console application.
+  Write all artifacts in English.
 
-  Leia o arquivo `./ARCHITECTURE.md` para ter uma visão ampla sobre o sistema e o projeto
-  Leia o arquivo `./docs/IMPLEMENTATION-GUIDE.md` quando for necessário entender os padrões do projeto para implementação
-  Leia o arquivo `./docs/TESTING-GUIDE.md` quando for necessário enteder os padrões do projeto para implementação de testes
+  Read `./ARCHITECTURE.md` for a broad overview of the system and the project.
+  Read `./docs/IMPLEMENTATION-GUIDE.md` when you need to understand the project's implementation patterns.
+  Read `./docs/TESTING-GUIDE.md` when you need to understand the project's testing patterns.
 
 rules:
   proposal:
     - Keep proposals under 800 words
-    - Always include this sections Context, Options Considered, Decision, Consequences, Trade-offs, Related, Out of Scope
+    - "Always include these sections: Context, Options Considered, Decision, Consequences, Trade-offs, Related, Out of Scope"
   tasks:
-    - Break tasks into Domain Tasks, Application tasks and Infraestructure tasks
-    - Breaks tasks into chunks
+    - Break tasks into Domain Tasks, Application Tasks and Infrastructure Tasks
+    - Break tasks into chunks
     - End every task with a commit
-    - Every Domain Task and Application needs unit testing
+    - Every Domain Task and Application Task needs unit tests
+    - Always include an integration check that runs tests only for new code, using the SuiteTest category
 
 # Per-operation guidance (optional)
 # Add advisory guidance for how apply and archive work should be conducted.
@@ -60,7 +61,10 @@ lifecycle:
           - the surviving mutants in the files this change touched (file, line, mutation);
           - the path to the HTML report (`StrykerOutput/<timestamp>/reports/`).
 
-        Do not change code or tests to fix the results; only report them.
+        4. Report constraints:
+          - the mutation score must never be less than 90%; if it is below 90%, suggest refactoring the code and tests
+          - code coverage for new implementations must never be less than 85%
+
   triggers:
     - on: change.apply.completed
       action: verify-tests-and-mutation

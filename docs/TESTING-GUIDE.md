@@ -6,6 +6,11 @@
 - Always follow AAA pattern to each test
 - Always follow FIRST principles
 
+# RULES
+
+- Never implements testes to Infrastructure layer
+- Implements Unit Testing only Application and Domain layer
+
 # TESTS SMELS
 
 Avoid these test smells on tests:
