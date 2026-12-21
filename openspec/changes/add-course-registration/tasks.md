@@ -47,7 +47,7 @@ References: `specs/course-registration/spec.md` (behavior), `design.md` (D1–D7
 ## 9. Infrastructure Tasks — Chunk 9: Console
 
 - [x] 9.1 Implement `MainMenu` (1 Register course, 0 Exit), `CourseMenu` (input prompts, numeric re-prompt, catching `DomainException`) and `CourseView`, and register them. Update `Program.cs` to run the initializer and then the main menu. Verify manually with `dotnet run --project src/BasicSchoolSystem.ConsoleApp`: register "Ensino Médio" and see `EM<year>`, register "ENSINO MEDIO" and see the duplicate message, then exit. Commit: `feat(console): add course registration menu`
-- [ ] 9.2 Update `ARCHITECTURE.md` (section 4.1 Key Schemas, plus the startup initializer) and the database section of `README.md`. Verify that the docs match the delivered scripts. Commit: `docs: document course schema and initializer`
+- [x] 9.2 Update `ARCHITECTURE.md` (section 4.1 Key Schemas, plus the startup initializer) and the database section of `README.md`. Verify that the docs match the delivered scripts. Commit: `docs: document course schema and initializer`
 
 ## 10. Integration check
 

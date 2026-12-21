@@ -34,6 +34,17 @@ O relatório HTML fica em `StrykerOutput/<data-hora>/reports/`.
 
 ## Banco de dados
 
-Os repositórios obtêm conexões por `IDbConnectionFactory`. Os scripts SQL de criação
-do esquema ficam em `src/BasicSchoolSystem.Infrastructure/Persistence/Scripts`; ainda
-não há um mecanismo que os execute.
+Os repositórios obtêm conexões por `IDbConnectionFactory`. Os scripts SQL do esquema
+ficam em `src/BasicSchoolSystem.Infrastructure/Persistence/Scripts` como recursos
+embutidos:
+
+| Script | Conteúdo |
+| --- | --- |
+| `001_create_lookup_tables.sql` | Tabelas `education_level` e `period_type` |
+| `002_seed_lookup_tables.sql` | Níveis (Fundamental, Médio, Técnico, Superior) e períodos (Year, Semester) |
+| `003_create_course.sql` | Tabela `course` (código e nome normalizado únicos) |
+
+Ao iniciar, a aplicação executa `IDatabaseInitializer` (`SqlScriptDatabaseInitializer`),
+que roda todos os scripts em ordem de nome dentro de uma única transação. Os scripts
+são idempotentes, então rodam a cada inicialização; para alterar o esquema, adicione um
+novo script numerado. Para recomeçar do zero, apague `basic_school_system.db`.
