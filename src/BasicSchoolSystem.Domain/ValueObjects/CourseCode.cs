@@ -10,6 +10,7 @@ namespace BasicSchoolSystem.Domain.ValueObjects;
 public sealed class CourseCode
 {
     private const int SingleWordPrefixLength = 3;
+    private const int FirstSuffixedSequence = 2;
 
     // Compared against CourseName.Normalized, which is already uppercase and accent-free.
     private static readonly HashSet<string> Connectives = new(StringComparer.Ordinal)
@@ -50,6 +51,15 @@ public sealed class CourseCode
 
         var baseCode = prefix + year.ToString(CultureInfo.InvariantCulture);
         return new CourseCode(baseCode, baseCode);
+    }
+
+    /// <summary>Returns <c>BASE-n</c>; sequences start at 2 because the base code itself is the first one.</summary>
+    public CourseCode WithSequence(int sequence)
+    {
+        ArgumentOutOfRangeException.ThrowIfLessThan(sequence, FirstSuffixedSequence);
+
+        var value = $"{BaseCode}-{sequence.ToString(CultureInfo.InvariantCulture)}";
+        return new CourseCode(BaseCode, value);
     }
 
     public override string ToString() => Value;

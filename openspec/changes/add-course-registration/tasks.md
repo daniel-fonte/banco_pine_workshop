@@ -21,7 +21,7 @@ References: `specs/course-registration/spec.md` (behavior), `design.md` (D1–D7
 ## 4. Domain Tasks — Chunk 4: CourseCode
 
 - [x] 4.1 Implement `CourseCode.Generate(CourseName, int year)` following the spec's multi-word, single-word and relevant-word rules (D1). Add `CourseCodeGenerateTests` with `[Category("CourseCode.Generate")]`, using rows for `ADS2026`, `TI2026`, `ADM2026`, `TI` → `TI2026`, `GRH2026`, connectives in mixed case, and the rejection of `"de e 123"`. Verify that the tests pass. Commit: `feat(domain): generate course code from name and year`
-- [ ] 4.2 Implement `CourseCode.WithSequence(int)`, which returns `BASE-n` and rejects `n < 2`. Add `CourseCodeWithSequenceTests`. Verify that the tests pass. Commit: `feat(domain): add course code sequence suffix`
+- [x] 4.2 Implement `CourseCode.WithSequence(int)`, which returns `BASE-n` and rejects `n < 2`. Add `CourseCodeWithSequenceTests`. Verify that the tests pass. Commit: `feat(domain): add course code sequence suffix`
 
 ## 5. Domain Tasks — Chunk 5: Course entity and repository contract
 
