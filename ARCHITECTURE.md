@@ -30,10 +30,11 @@ basic_school_system/
 │       ├── Views/                              # Rendering/display of data in the console
 │       ├── appsettings.json                    # Configuration (SQLite connection string)
 │       └── Program.cs                          # Generic Host and DI bootstrap
-├── tests/                                      # Automated tests (xUnit)
+├── tests/                                      # Automated tests (NUnit + Moq)
 │   ├── BasicSchoolSystem.Domain.Tests/         # Domain unit tests
 │   ├── BasicSchoolSystem.Application.Tests/    # Use case unit tests
 │   └── BasicSchoolSystem.Infrastructure.Tests/ # Integration tests against SQLite
+├── .config/dotnet-tools.json                   # Local .NET tools (Stryker.NET)
 ├── docs/                                       # Project documentation
 ├── openspec/                                   # Specifications and changes (OpenSpec)
 │   ├── specs/                                  # Current specifications
@@ -140,11 +141,11 @@ Key Security Tools/Practices: [e.g., WAF, regular security audits]
 
 ## 8. Development & Testing Environment
 
-Local Setup Instructions: [Link to CONTRIBUTING.md or brief steps]
+Local Setup Instructions: install the .NET SDK pinned in `global.json`, then run `dotnet tool restore` to install the local tools.
 
-Testing Frameworks: [Nunit]
+Testing Frameworks: NUnit (with NUnit3TestAdapter) and Moq for test doubles. Run all tests with `dotnet test BasicSchoolSystem.slnx`.
 
-Code Quality Tools: [Stryker Mutator, SonarQube]
+Code Quality Tools: Stryker.NET (mutation testing, local tool in `.config/dotnet-tools.json`), run with `dotnet stryker --solution BasicSchoolSystem.slnx --reporter html --reporter progress`; reports go to `StrykerOutput/<timestamp>/reports/`. SonarQube.
 
 ## 9. Future Considerations / Roadmap
 
