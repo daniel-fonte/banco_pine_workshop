@@ -25,7 +25,7 @@ References: `specs/course-registration/spec.md` (behavior), `design.md` (D1–D7
 
 ## 5. Domain Tasks — Chunk 5: Course entity and repository contract
 
-- [ ] 5.1 Implement the `Course.Create` factory (duration > 0, a defined education level and period type, optional description, `IsActive = true`, `CreatedAt`). Add `CourseCreateTests` with `[Category("Course.Create")]`, one behavior per test. Verify that the tests pass. Commit: `feat(domain): add Course entity`
+- [x] 5.1 Implement the `Course.Create` factory (duration > 0, a defined education level and period type, optional description, `IsActive = true`, `CreatedAt`). Add `CourseCreateTests` with `[Category("Course.Create")]`, one behavior per test. Verify that the tests pass. Commit: `feat(domain): add Course entity`
 - [ ] 5.2 Declare `ICourseRepository` (`ExistsByNormalizedNameAsync`, `GetHighestCodeSequenceAsync`, `AddAsync`) in `Domain/Repositories`. Verify that the project builds. Commit: `feat(domain): add course repository contract`
 
 ## 6. Application Tasks — Chunk 6: CreateCourse use case
