@@ -118,7 +118,6 @@ jobs:
           /s:"$GITHUB_WORKSPACE/SonarQube.Analysis.xml"
           /d:sonar.host.url="$SONAR_HOST_URL"
           /d:sonar.token="$SONAR_TOKEN"
-          /d:sonar.qualitygate.wait=false
 
       - name: Build
         run: dotnet build BasicSchoolSystem.slnx --configuration Release --no-incremental
@@ -133,5 +132,5 @@ jobs:
           --logger "trx"
           --results-directory "$GITHUB_WORKSPACE/TestResults/sonar"
 
-      - name: Sonar end
+      - name: Sonar end (aguarda o quality gate)
         run: dotnet sonarscanner end /d:sonar.token="$SONAR_TOKEN"
