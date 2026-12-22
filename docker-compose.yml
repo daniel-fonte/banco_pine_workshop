@@ -1,0 +1,35 @@
+services:
+  # postgres:
+  #   image: postgres:17-alpine
+  #   container_name: basic-school-system-postgres
+  #   restart: unless-stopped
+  #   environment:
+  #     POSTGRES_DB: school
+  #     POSTGRES_USER: school
+  #     POSTGRES_PASSWORD: dev_password
+  #   ports:
+  #     - "5432:5432"
+  #   volumes:
+  #     - postgres_data:/var/lib/postgresql/data
+  #   healthcheck:
+  #     test: ["CMD-SHELL", "pg_isready -U school -d school"]
+  #     interval: 5s
+  #     timeout: 5s
+  #     retries: 5
+
+  sonarqube:
+    image: sonarqube:community
+    container_name: basic-school-system-sonarqube
+    restart: unless-stopped
+    ports:
+      - "9000:9000"
+    volumes:
+      - sonarqube_data:/opt/sonarqube/data
+      - sonarqube_extensions:/opt/sonarqube/extensions
+      - sonarqube_logs:/opt/sonarqube/logs
+
+volumes:
+  # postgres_data:
+  sonarqube_data:
+  sonarqube_extensions:
+  sonarqube_logs:

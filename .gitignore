@@ -20,3 +20,5 @@ TestResults/
 
 # Stryker.NET mutation testing reports
 StrykerOutput/
+
+.sonarqube/

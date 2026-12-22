@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!--
+  Configuração da análise SonarQube do BasicSchoolSystem (SonarScanner for .NET).
+
+  O scanner .NET não lê sonar-project.properties: as propriedades vêm deste arquivo,
+  passado com /s:<caminho absoluto> no "begin" (veja scripts/sonar-analysis.sh).
+  Projeto (/k), nome (/n) e token (/d:sonar.token) vão na linha de comando, porque o
+  scanner não aceita chave e nome neste arquivo e o token não deve ser versionado.
+
+  As exclusões de cobertura espelham tests/coverlet.runsettings: só Domain e Application
+  (o core, mesmo escopo do Stryker) contam para cobertura. Mantenha os dois arquivos alinhados.
+-->
+<SonarQubeAnalysisProperties xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns="http://www.sonarsource.com/msbuild/integration/2015/1">
+
+  <!-- Servidor local subido pelo docker-compose.yml (serviço "sonarqube") -->
+  <Property Name="sonar.host.url">http://localhost:9000</Property>
+
+  <!-- Arquivos que nem entram na análise: build e relatórios -->
+  <Property Name="sonar.exclusions">**/bin/**,**/obj/**,**/TestResults/**,**/StrykerOutput/**</Property>
+
+  <!-- Analisados (issues, duplicação), mas fora do cálculo de cobertura: tudo que não é core -->
+  <Property Name="sonar.coverage.exclusions">src/BasicSchoolSystem.ConsoleApp/**,src/BasicSchoolSystem.Infrastructure/**,src/BasicSchoolSystem.Application/Abstractions/**,src/BasicSchoolSystem.Application/DependencyInjection.cs</Property>
+
+  <!-- DTOs e exceções de domínio são declarações repetitivas por natureza: não contam como duplicação -->
+  <Property Name="sonar.cpd.exclusions">src/BasicSchoolSystem.Application/DTOs/**,src/BasicSchoolSystem.Domain/Exceptions/**</Property>
+
+  <!-- Relatórios gerados pelo script de análise, num diretório limpo a cada execução
+       (o glob **/coverage.opencover.xml pegaria relatórios antigos; e um só nível evita a
+       cópia duplicada que o logger trx grava em <run>/In/<máquina>/) -->
+  <Property Name="sonar.cs.opencover.reportsPaths">TestResults/sonar/*/coverage.opencover.xml</Property>
+  <Property Name="sonar.cs.vstest.reportsPaths">TestResults/sonar/*.trx</Property>
+
+  <!-- O "end" espera o quality gate e falha (exit code != 0) se ele reprovar -->
+  <Property Name="sonar.qualitygate.wait">true</Property>
+  <Property Name="sonar.qualitygate.timeout">300</Property>
+
+</SonarQubeAnalysisProperties>

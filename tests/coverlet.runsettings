@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Cobertura (coverlet) usada por scripts/sonar-analysis.sh. Só o core conta: Domain e Application.
+     Mantenha alinhado com sonar.coverage.exclusions em SonarQube.Analysis.xml. -->
+<RunSettings>
+  <DataCollectionRunSettings>
+    <DataCollectors>
+      <DataCollector friendlyName="XPlat Code Coverage">
+        <Configuration>
+          <Format>opencover</Format>
+          <Include>[BasicSchoolSystem.Domain]*,[BasicSchoolSystem.Application]*</Include>
+          <Exclude>[*]BasicSchoolSystem.Application.DTOs.*,[*]BasicSchoolSystem.Application.DependencyInjection,[*]BasicSchoolSystem.Application.Abstractions.*</Exclude>
+          <ExcludeByAttribute>GeneratedCodeAttribute,CompilerGeneratedAttribute,ExcludeFromCodeCoverageAttribute</ExcludeByAttribute>
+        </Configuration>
+      </DataCollector>
+    </DataCollectors>
+  </DataCollectionRunSettings>
+</RunSettings>
