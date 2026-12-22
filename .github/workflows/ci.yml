@@ -98,6 +98,14 @@ jobs:
           key: nuget-${{ runner.os }}-${{ hashFiles('**/*.csproj', 'Directory.Packages.props', 'Directory.Build.props') }}
           restore-keys: nuget-${{ runner.os }}-
 
+      - name: Validate Sonar configuration
+        run: |
+          missing=0
+          [ -n "$SONAR_TOKEN" ] || { echo "::error::Secret SONAR_TOKEN não configurado"; missing=1; }
+          [ -n "$SONAR_ORGANIZATION" ] || { echo "::error::Variável SONAR_ORGANIZATION não configurada (Settings > Secrets and variables > Actions > Variables)"; missing=1; }
+          [ -n "$SONAR_PROJECT_KEY" ] || { echo "::error::Variável SONAR_PROJECT_KEY não configurada (Settings > Secrets and variables > Actions > Variables)"; missing=1; }
+          exit $missing
+
       - name: Install SonarScanner for .NET
         run: dotnet tool install --global dotnet-sonarscanner
 
