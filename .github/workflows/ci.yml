@@ -61,3 +61,68 @@ jobs:
           name: test-results
           path: TestResults/**/*.trx
           if-no-files-found: ignore
+
+  sonarcloud:
+    # Segredos não ficam disponíveis em PRs de forks: pula nesses casos
+    if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
+      SONAR_HOST_URL: https://sonarcloud.io
+      # Configure em Settings > Secrets and variables > Actions > Variables
+      SONAR_ORGANIZATION: ${{ vars.SONAR_ORGANIZATION }}
+      SONAR_PROJECT_KEY: ${{ vars.SONAR_PROJECT_KEY }}
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0 # o Sonar precisa do histórico completo (blame, new code)
+
+      - name: Setup .NET (versão definida em global.json)
+        uses: actions/setup-dotnet@v4
+        with:
+          global-json-file: global.json
+
+      - name: Setup Java (exigido pelo scanner)
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+
+      - name: Cache NuGet packages
+        uses: actions/cache@v4
+        with:
+          path: ~/.nuget/packages
+          key: nuget-${{ runner.os }}-${{ hashFiles('**/*.csproj', 'Directory.Packages.props', 'Directory.Build.props') }}
+          restore-keys: nuget-${{ runner.os }}-
+
+      - name: Install SonarScanner for .NET
+        run: dotnet tool install --global dotnet-sonarscanner
+
+      - name: Sonar begin
+        run: >
+          dotnet sonarscanner begin
+          /k:"$SONAR_PROJECT_KEY"
+          /o:"$SONAR_ORGANIZATION"
+          /n:"BasicSchoolSystem"
+          /s:"$GITHUB_WORKSPACE/SonarQube.Analysis.xml"
+          /d:sonar.host.url="$SONAR_HOST_URL"
+          /d:sonar.token="$SONAR_TOKEN"
+
+      - name: Build
+        run: dotnet build BasicSchoolSystem.slnx --configuration Release --no-incremental
+
+      - name: Test with coverage
+        run: >
+          dotnet test BasicSchoolSystem.slnx
+          --configuration Release
+          --no-build
+          --settings tests/coverlet.runsettings
+          --collect:"XPlat Code Coverage"
+          --logger "trx"
+          --results-directory "$GITHUB_WORKSPACE/TestResults/sonar"
+
+      - name: Sonar end (aguarda o quality gate)
+        run: dotnet sonarscanner end /d:sonar.token="$SONAR_TOKEN"
