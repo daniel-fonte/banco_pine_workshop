@@ -20,7 +20,7 @@ Work on a `feature/add-course-listing` branch.
 
 ## 4. Infrastructure Tasks — Chunk 4: Console
 
-- [ ] 4.1 Add `CourseView.ShowList`, `CourseMenu.ListAsync` and the `2 - List courses` option in `MainMenu` (D4). Verify by running the three steps of the manual functional check in the test plan from an empty temporary folder. Commit: `feat(console): add course listing menu`
+- [x] 4.1 Add `CourseView.ShowList`, `CourseMenu.ListAsync` and the `2 - List courses` option in `MainMenu` (D4). Verify by running the three steps of the manual functional check in the test plan from an empty temporary folder. Commit: `feat(console): add course listing menu`
 
 ## 5. Integration check
 

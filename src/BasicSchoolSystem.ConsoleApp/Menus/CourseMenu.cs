@@ -1,12 +1,17 @@
 using BasicSchoolSystem.Application.DTOs;
 using BasicSchoolSystem.Application.UseCases.CreateCourse;
+using BasicSchoolSystem.Application.UseCases.ListCourses;
 using BasicSchoolSystem.ConsoleApp.Views;
 using BasicSchoolSystem.Domain.Exceptions;
 using BasicSchoolSystem.Domain.ValueObjects;
 
 namespace BasicSchoolSystem.ConsoleApp.Menus;
 
-public sealed class CourseMenu(ICreateCourseUseCase createCourseUseCase, ConsolePrompt prompt, CourseView view)
+public sealed class CourseMenu(
+    ICreateCourseUseCase createCourseUseCase,
+    IListCoursesUseCase listCoursesUseCase,
+    ConsolePrompt prompt,
+    CourseView view)
 {
     private static readonly IReadOnlySet<int> PeriodTypeIds =
         Enum.GetValues<PeriodType>().Select(periodType => (int)periodType).ToHashSet();
@@ -28,6 +33,12 @@ public sealed class CourseMenu(ICreateCourseUseCase createCourseUseCase, Console
         {
             view.ShowError(exception.Message);
         }
+    }
+
+    public async Task ListAsync(CancellationToken cancellationToken = default)
+    {
+        var courses = await listCoursesUseCase.ExecuteAsync(cancellationToken);
+        view.ShowList(courses);
     }
 
     private CreateCourseInput? ReadCreateCourseInput()
