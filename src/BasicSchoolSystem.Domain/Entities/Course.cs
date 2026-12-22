@@ -7,21 +7,24 @@ namespace BasicSchoolSystem.Domain.Entities;
 public sealed class Course
 {
     private Course(
+        int id,
         CourseCode code,
         CourseName name,
         EducationLevel educationLevel,
         int durationInPeriods,
         PeriodType periodType,
         string? description,
+        bool isActive,
         DateTimeOffset createdAt)
     {
+        Id = id;
         Code = code;
         Name = name;
         EducationLevel = educationLevel;
         DurationInPeriods = durationInPeriods;
         PeriodType = periodType;
         Description = description;
-        IsActive = true;
+        IsActive = isActive;
         CreatedAt = createdAt;
     }
 
@@ -75,6 +78,36 @@ public sealed class Course
         var trimmedDescription = string.IsNullOrWhiteSpace(description) ? null : description.Trim();
 
         return new Course(
-            code, name, educationLevel, durationInPeriods, periodType, trimmedDescription, createdAt);
+            id: 0,
+            code,
+            name,
+            educationLevel,
+            durationInPeriods,
+            periodType,
+            trimmedDescription,
+            isActive: true,
+            createdAt);
+    }
+
+    /// <summary>
+    /// Rebuilds a course that is already stored, keeping every value unchanged.
+    /// Only for stored data: the course rules are not checked again; new courses go through <see cref="Create"/>.
+    /// </summary>
+    public static Course Restore(
+        int id,
+        CourseCode code,
+        CourseName name,
+        EducationLevel educationLevel,
+        int durationInPeriods,
+        PeriodType periodType,
+        string? description,
+        bool isActive,
+        DateTimeOffset createdAt)
+    {
+        ArgumentNullException.ThrowIfNull(code);
+        ArgumentNullException.ThrowIfNull(name);
+
+        return new Course(
+            id, code, name, educationLevel, durationInPeriods, periodType, description, isActive, createdAt);
     }
 }
