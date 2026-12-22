@@ -118,6 +118,7 @@ jobs:
           /s:"$GITHUB_WORKSPACE/SonarQube.Analysis.xml"
           /d:sonar.host.url="$SONAR_HOST_URL"
           /d:sonar.token="$SONAR_TOKEN"
+          /d:sonar.qualitygate.wait=false
 
       - name: Build
         run: dotnet build BasicSchoolSystem.slnx --configuration Release --no-incremental
