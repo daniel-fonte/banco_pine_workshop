@@ -11,6 +11,7 @@ public sealed class CourseCode
 {
     private const int SingleWordPrefixLength = 3;
     private const int FirstSuffixedSequence = 2;
+    private const char SequenceSeparator = '-';
 
     // Compared against CourseName.Normalized, which is already uppercase and accent-free.
     private static readonly HashSet<string> Connectives = new(StringComparer.Ordinal)
@@ -53,12 +54,25 @@ public sealed class CourseCode
         return new CourseCode(baseCode, baseCode);
     }
 
+    /// <summary>
+    /// Rebuilds a code that is already stored, keeping it unchanged.
+    /// Only for stored data; new codes come from <see cref="Generate"/>.
+    /// </summary>
+    public static CourseCode Restore(string value)
+    {
+        ArgumentException.ThrowIfNullOrWhiteSpace(value);
+
+        // Base codes contain only letters and digits, so the first separator always starts the suffix.
+        var baseCode = value.Split(SequenceSeparator)[0];
+        return new CourseCode(baseCode, value);
+    }
+
     /// <summary>Returns <c>BASE-n</c>; sequences start at 2 because the base code itself is the first one.</summary>
     public CourseCode WithSequence(int sequence)
     {
         ArgumentOutOfRangeException.ThrowIfLessThan(sequence, FirstSuffixedSequence);
 
-        var value = $"{BaseCode}-{sequence.ToString(CultureInfo.InvariantCulture)}";
+        var value = $"{BaseCode}{SequenceSeparator}{sequence.ToString(CultureInfo.InvariantCulture)}";
         return new CourseCode(BaseCode, value);
     }
 

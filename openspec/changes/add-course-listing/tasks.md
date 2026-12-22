@@ -6,7 +6,7 @@ Work on a `feature/add-course-listing` branch.
 
 ## 1. Domain Tasks — Chunk 1: Hydration
 
-- [ ] 1.1 Implement `CourseCode.Restore` (D1) and add `CourseCodeRestoreTests`, tagged `[Category("CourseCode.Restore")]`, with the cases in the test plan. Verify that the Domain tests pass. Commit: `feat(domain): restore stored course codes`
+- [x] 1.1 Implement `CourseCode.Restore` (D1) and add `CourseCodeRestoreTests`, tagged `[Category("CourseCode.Restore")]`, with the cases in the test plan. Verify that the Domain tests pass. Commit: `feat(domain): restore stored course codes`
 - [ ] 1.2 Implement `Course.Restore` (D1), keeping the behavior of `Course.Create`, and add `CourseRestoreTests`, tagged `[Category("Course.Restore")]`, with the cases in the test plan. Verify that the new tests and the existing `CourseCreateTests` pass. Commit: `feat(domain): restore stored courses`
 
 ## 2. Infrastructure Tasks — Chunk 2: Course repository
