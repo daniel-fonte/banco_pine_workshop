@@ -1,23 +1,27 @@
-# PATTERNS
+# Implementation Guide
 
-- Always implement code using SOLID and DRY concepts
-- Always depends on CONTRACTS instaned CONCRETE IMPLEMENTATION
-- Always declare variables with clear names
+## Code Patterns
 
-# RESTRICTIONS
+- Always follow the SOLID and DRY principles.
+- Always depend on **contracts** instead of **concrete implementations**.
+- Always give variables clear names.
 
-- Not install lib without user permission
-- Never implements ordernation or group logical scripts, always do´it on database queries
+## Restrictions
 
-# DATA MODELATION
+- Never install a library without the user's permission.
+- Never implement sorting or grouping logic in code; always do it in database queries.
 
-- Always follow Normalization rules 
+## Database
 
-# QUERY PATTERNS
+### Data Modeling
 
-- Implements transaction (commit/roolback) on crucial query
+- Always follow the normalization rules.
 
-# GIT
+### Queries
 
-- Use Gitflow as main way to manage branches and commits
-- Each feature, refactor, bugfix and hotfix needs a separarete branch with sufix based on work type
+- Use transactions (commit/rollback) for critical queries.
+
+## Git
+
+- Use Gitflow as the main way to manage branches and commits.
+- Create a separate branch for each feature, refactor, bugfix and hotfix, with a suffix based on the work type.

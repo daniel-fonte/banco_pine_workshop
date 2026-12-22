@@ -1,15 +1,20 @@
 {
     "stryker-config":
     {
+        "solution": "BasicSchoolSystem.slnx",
         "reporters": [
             "progress",
             "html"
         ],
         "concurrency": 2,
-        "project": "BasicBlog.Application/BasicBlog.Application.csproj",
         "mutate": [
-            "**/Application/**/*.cs"
-        ]
-
+            "**/BasicSchoolSystem.Domain/**/*.cs",
+            "**/BasicSchoolSystem.Application/**/*.cs"
+        ],
+        "thresholds": {
+            "high": 90,
+            "low": 85,
+            "break": 0
+        }
     }
 }

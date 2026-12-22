@@ -1,4 +1,4 @@
-schema: spec-driven
+schema: spec-driven-qa
 
 # Project context (optional)
 # Add only constraints that should guide OpenSpec artifacts and workflows.
@@ -11,13 +11,16 @@ context: |
   Write all artifacts in English.
 
   Read `./ARCHITECTURE.md` for a broad overview of the system and the project.
-  Read `./docs/IMPLEMENTATION-GUIDE.md` when you need to understand the project's implementation patterns.
-  Read `./docs/TESTING-GUIDE.md` when you need to understand the project's testing patterns.
-
+  Read `./docs/GLOSSARY.md` for understand project's vocabulary.
+  
 rules:
   proposal:
     - Keep proposals under 800 words
     - "Always include these sections: Context, Options Considered, Decision, Consequences, Trade-offs, Related, Out of Scope"
+  design:
+    -  Read `./docs/TESTING-GUIDE.md` when you need to understand the project's testing patterns
+  test_plan: test_plan
+    - Read `./docs/IMPLEMENTATION-GUIDE.md` when you need to understand the project's implementation patterns
   tasks:
     - Break tasks into Domain Tasks, Application Tasks and Infrastructure Tasks
     - Break tasks into chunks
@@ -61,9 +64,7 @@ lifecycle:
           - the surviving mutants in the files this change touched (file, line, mutation);
           - the path to the HTML report (`StrykerOutput/<timestamp>/reports/`).
 
-        4. Report constraints:
-          - the mutation score must never be less than 90%; if it is below 90%, suggest refactoring the code and tests
-          - code coverage for new implementations must never be less than 85%
+        Do not change code or tests to fix the results; only report them.
 
   triggers:
     - on: change.apply.completed
