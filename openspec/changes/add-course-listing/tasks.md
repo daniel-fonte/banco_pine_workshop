@@ -24,7 +24,7 @@ Work on a `feature/add-course-listing` branch.
 
 ## 5. Integration check
 
-- [ ] 5.1 Run only the suites that cover the new code: `dotnet test BasicSchoolSystem.slnx --filter "TestCategory=CourseCode.Restore|TestCategory=Course.Restore|TestCategory=ListCoursesUseCase.ExecuteAsync|TestCategory=DependencyInjection.AddApplication"`. Then run `openspec validate add-course-listing --strict`. Verify that both pass. Commit any fixes: `chore: final verification for course listing`
+- [x] 5.1 Run only the suites that cover the new code: `dotnet test BasicSchoolSystem.slnx --filter "TestCategory=CourseCode.Restore|TestCategory=Course.Restore|TestCategory=ListCoursesUseCase.ExecuteAsync|TestCategory=DependencyInjection.AddApplication"`. Then run `openspec validate add-course-listing --strict`. Verify that both pass. Commit any fixes: `chore: final verification for course listing`
 
 ## Workflow follow-up
 
