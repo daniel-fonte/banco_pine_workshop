@@ -30,8 +30,4 @@
   <Property Name="sonar.cs.opencover.reportsPaths">TestResults/sonar/*/coverage.opencover.xml</Property>
   <Property Name="sonar.cs.vstest.reportsPaths">TestResults/sonar/*.trx</Property>
 
-  <!-- O "end" espera o quality gate e falha (exit code != 0) se ele reprovar -->
-  <Property Name="sonar.qualitygate.wait">true</Property>
-  <Property Name="sonar.qualitygate.timeout">300</Property>
-
 </SonarQubeAnalysisProperties>

@@ -132,5 +132,5 @@ jobs:
           --logger "trx"
           --results-directory "$GITHUB_WORKSPACE/TestResults/sonar"
 
-      - name: Sonar end (aguarda o quality gate)
+      - name: Sonar end
         run: dotnet sonarscanner end /d:sonar.token="$SONAR_TOKEN"

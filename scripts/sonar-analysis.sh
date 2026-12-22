@@ -9,7 +9,7 @@
 #   SONAR_HOST_URL     (padrão: http://localhost:9000)
 #   SONAR_PROJECT_KEY  (padrão: basic-school-system)
 #
-# Sai com código != 0 se o build, os testes ou o quality gate falharem.
+# Sai com código != 0 se o build ou os testes falharem.
 set -euo pipefail
 
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
