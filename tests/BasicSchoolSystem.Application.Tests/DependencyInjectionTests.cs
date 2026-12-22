@@ -1,4 +1,5 @@
 using BasicSchoolSystem.Application.UseCases.CreateCourse;
+using BasicSchoolSystem.Application.UseCases.ListCourses;
 using BasicSchoolSystem.Domain.Repositories;
 using Microsoft.Extensions.DependencyInjection;
 using Moq;
@@ -28,6 +29,19 @@ public class DependencyInjectionTests
 
         // Assert
         Assert.That(useCase, Is.InstanceOf<CreateCourseUseCase>());
+    }
+
+    [Test]
+    public void AddApplication_ResolvesListCoursesUseCase()
+    {
+        // Arrange
+        using var provider = BuildProvider();
+
+        // Act
+        var useCase = provider.GetService<IListCoursesUseCase>();
+
+        // Assert
+        Assert.That(useCase, Is.InstanceOf<ListCoursesUseCase>());
     }
 
     [Test]
