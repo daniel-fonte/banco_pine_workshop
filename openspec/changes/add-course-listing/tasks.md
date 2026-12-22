@@ -11,7 +11,7 @@ Work on a `feature/add-course-listing` branch.
 
 ## 2. Infrastructure Tasks — Chunk 2: Course repository
 
-- [ ] 2.1 Declare `ICourseRepository.ListAsync` and implement it in `CourseRepository` with the D3 query and hydration, in the same task so that the solution keeps building. Mention entity hydration in `ARCHITECTURE.md` (section 3.4). Verify that `dotnet build BasicSchoolSystem.slnx` succeeds; the query itself is exercised in 4.1. Commit: `feat(infrastructure): list stored courses`
+- [x] 2.1 Declare `ICourseRepository.ListAsync` and implement it in `CourseRepository` with the D3 query and hydration, in the same task so that the solution keeps building. Mention entity hydration in `ARCHITECTURE.md` (section 3.4). Verify that `dotnet build BasicSchoolSystem.slnx` succeeds; the query itself is exercised in 4.1. Commit: `feat(infrastructure): list stored courses`
 
 ## 3. Application Tasks — Chunk 3: ListCourses use case
 

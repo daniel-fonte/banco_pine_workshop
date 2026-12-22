@@ -2,6 +2,7 @@ using System.Globalization;
 using BasicSchoolSystem.Domain.Entities;
 using BasicSchoolSystem.Domain.Exceptions;
 using BasicSchoolSystem.Domain.Repositories;
+using BasicSchoolSystem.Domain.ValueObjects;
 using Dapper;
 using Microsoft.Data.Sqlite;
 
@@ -10,6 +11,7 @@ namespace BasicSchoolSystem.Infrastructure.Persistence.Repositories;
 public sealed class CourseRepository(IDbConnectionFactory connectionFactory) : ICourseRepository
 {
     private const int SqliteConstraintUniqueErrorCode = 2067;
+    private const string RoundTripDateFormat = "O";
 
     private const string ExistsByNormalizedNameSql = """
         SELECT EXISTS (SELECT 1 FROM course WHERE normalized_name = @NormalizedName);
@@ -31,6 +33,21 @@ public sealed class CourseRepository(IDbConnectionFactory connectionFactory) : I
             @Code, @Name, @NormalizedName, @EducationLevelId, @DurationInPeriods,
             @PeriodTypeId, @Description, @IsActive, @CreatedAt);
         SELECT last_insert_rowid();
+        """;
+
+    // normalized_name is uppercase and accent-free, so the order ignores case and accents.
+    private const string ListCoursesSql = """
+        SELECT id                  AS Id,
+               code                AS Code,
+               name                AS Name,
+               education_level_id  AS EducationLevelId,
+               duration_in_periods AS DurationInPeriods,
+               period_type_id      AS PeriodTypeId,
+               description         AS Description,
+               is_active           AS IsActive,
+               created_at          AS CreatedAt
+        FROM course
+        ORDER BY normalized_name;
         """;
 
     public async Task<bool> ExistsByNormalizedNameAsync(
@@ -76,7 +93,7 @@ public sealed class CourseRepository(IDbConnectionFactory connectionFactory) : I
                     PeriodTypeId = (int)course.PeriodType,
                     course.Description,
                     course.IsActive,
-                    CreatedAt = course.CreatedAt.ToString("O", CultureInfo.InvariantCulture),
+                    CreatedAt = course.CreatedAt.ToString(RoundTripDateFormat, CultureInfo.InvariantCulture),
                 },
                 transaction,
                 cancellationToken: cancellationToken));
@@ -88,5 +105,49 @@ public sealed class CourseRepository(IDbConnectionFactory connectionFactory) : I
         {
             throw new DuplicateCourseException(course.Name.Value);
         }
+    }
+
+    public async Task<IReadOnlyList<Course>> ListAsync(CancellationToken cancellationToken = default)
+    {
+        await using var connection = await connectionFactory.CreateOpenConnectionAsync(cancellationToken);
+        var rows = await connection.QueryAsync<CourseRow>(new CommandDefinition(
+            ListCoursesSql,
+            cancellationToken: cancellationToken));
+
+        return rows.Select(ToCourse).ToList();
+    }
+
+    private static Course ToCourse(CourseRow row) =>
+        Course.Restore(
+            row.Id,
+            CourseCode.Restore(row.Code),
+            CourseName.Create(row.Name),
+            (EducationLevel)row.EducationLevelId,
+            row.DurationInPeriods,
+            (PeriodType)row.PeriodTypeId,
+            row.Description,
+            row.IsActive,
+            DateTimeOffset.ParseExact(row.CreatedAt, RoundTripDateFormat, CultureInfo.InvariantCulture));
+
+    // Settable properties let Dapper convert SQLite's Int64 values; constructor parameters would need exact types.
+    private sealed class CourseRow
+    {
+        public int Id { get; set; }
+
+        public string Code { get; set; } = string.Empty;
+
+        public string Name { get; set; } = string.Empty;
+
+        public int EducationLevelId { get; set; }
+
+        public int DurationInPeriods { get; set; }
+
+        public int PeriodTypeId { get; set; }
+
+        public string? Description { get; set; }
+
+        public bool IsActive { get; set; }
+
+        public string CreatedAt { get; set; } = string.Empty;
     }
 }

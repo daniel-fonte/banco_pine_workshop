@@ -16,4 +16,7 @@ public interface ICourseRepository
     /// <summary>Stores the course and returns its new id.</summary>
     /// <exception cref="Exceptions.DuplicateCourseException">The code or the normalized name is already used.</exception>
     Task<int> AddAsync(Course course, CancellationToken cancellationToken = default);
+
+    /// <summary>All courses, in ascending order of normalized name.</summary>
+    Task<IReadOnlyList<Course>> ListAsync(CancellationToken cancellationToken = default);
 }

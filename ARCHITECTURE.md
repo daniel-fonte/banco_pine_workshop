@@ -97,7 +97,7 @@ Deployment: Class library loaded by the console app.
 
 Name: `BasicSchoolSystem.Infrastructure`
 
-Description: Implements persistence. `DependencyInjection.AddInfrastructure()` reads the `DefaultConnection` connection string (throwing `InvalidOperationException` if it is missing) and registers `SqliteConnectionFactory` as the singleton `IDbConnectionFactory`. The factory returns an already opened `DbConnection`, which the caller must dispose. Repository implementations (`Persistence/Repositories/`) use Dapper over these connections and implement the Domain repository interfaces; schema scripts live in `Persistence/Scripts/`.
+Description: Implements persistence. `DependencyInjection.AddInfrastructure()` reads the `DefaultConnection` connection string (throwing `InvalidOperationException` if it is missing) and registers `SqliteConnectionFactory` as the singleton `IDbConnectionFactory`. The factory returns an already opened `DbConnection`, which the caller must dispose. Repository implementations (`Persistence/Repositories/`) use Dapper over these connections and implement the Domain repository interfaces. Stored rows are read into private row classes and hydrated into complete entities through the Domain `Restore` factories (`Course.Restore`, `CourseCode.Restore`), which keep the stored values unchanged; new entities still go through `Create`. Schema scripts live in `Persistence/Scripts/`.
 
 Technologies: C# / .NET 10, Dapper, Microsoft.Data.Sqlite, Microsoft.Extensions.Configuration.Abstractions.
 
