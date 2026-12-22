@@ -19,7 +19,7 @@ rules:
     - "Always include these sections: Context, Options Considered, Decision, Consequences, Trade-offs, Related, Out of Scope"
   design:
     -  Read `./docs/TESTING-GUIDE.md` when you need to understand the project's testing patterns
-  test_plan: test_plan
+  test_plan:
     - Read `./docs/IMPLEMENTATION-GUIDE.md` when you need to understand the project's implementation patterns
   tasks:
     - Break tasks into Domain Tasks, Application Tasks and Infrastructure Tasks

@@ -33,7 +33,6 @@ basic_school_system/
 ├── tests/                                      # Automated tests (NUnit + Moq)
 │   ├── BasicSchoolSystem.Domain.Tests/         # Domain unit tests
 │   ├── BasicSchoolSystem.Application.Tests/    # Use case unit tests
-│   └── BasicSchoolSystem.Infrastructure.Tests/ # Integration tests against SQLite
 ├── .config/dotnet-tools.json                   # Local .NET tools (Stryker.NET)
 ├── docs/                                       # Project documentation
 ├── openspec/                                   # Specifications and changes (OpenSpec)
