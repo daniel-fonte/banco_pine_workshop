@@ -104,7 +104,7 @@ jobs:
       - name: Sonar begin
         run: >
           dotnet sonarscanner begin
-          /k:"$SONAR_PROJECT_KEY"
+          /key:"$SONAR_PROJECT_KEY"
           /o:"$SONAR_ORGANIZATION"
           /n:"BasicSchoolSystem"
           /s:"$GITHUB_WORKSPACE/SonarQube.Analysis.xml"
