@@ -69,7 +69,7 @@ jobs:
     timeout-minutes: 20
     env:
       SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
-      SONAR_HOST_URL: https://sonarcloud.io
+      SONAR_HOST_URL: https://sonarcloud.us
       # Configure em Settings > Secrets and variables > Actions > Variables
       SONAR_ORGANIZATION: ${{ vars.SONAR_ORGANIZATION }}
       SONAR_PROJECT_KEY: ${{ vars.SONAR_PROJECT_KEY }}
