@@ -15,7 +15,7 @@ Work on a `feature/add-course-listing` branch.
 
 ## 3. Application Tasks — Chunk 3: ListCourses use case
 
-- [ ] 3.1 Create the `CourseListItem` DTO, `IListCoursesUseCase` and `ListCoursesUseCase` (D2). Add `ListCoursesUseCaseTests`, tagged `[Category("ListCoursesUseCase.ExecuteAsync")]`, with the cases in the test plan. Verify that the new tests pass. Commit: `feat(application): implement ListCourses use case`
+- [x] 3.1 Create the `CourseListItem` DTO, `IListCoursesUseCase` and `ListCoursesUseCase` (D2). Add `ListCoursesUseCaseTests`, tagged `[Category("ListCoursesUseCase.ExecuteAsync")]`, with the cases in the test plan. Verify that the new tests pass. Commit: `feat(application): implement ListCourses use case`
 - [ ] 3.2 Register `IListCoursesUseCase` in `AddApplication()` (D5) and add `AddApplication_ResolvesListCoursesUseCase` to `DependencyInjectionTests`. Verify that the Application tests pass. Commit: `feat(application): register ListCourses use case`
 
 ## 4. Infrastructure Tasks — Chunk 4: Console
